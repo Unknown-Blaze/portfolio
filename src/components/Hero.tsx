@@ -38,7 +38,8 @@ export function Hero() {
               alt={person.photo.alt}
               width={person.photo.width}
               height={person.photo.height}
-              fetchPriority="high"
+              // React 18 does not know fetchPriority yet; the lowercase HTML attribute passes through untouched.
+              {...{ fetchpriority: "high" }}
             />
             <figcaption className="mono">DETAIL A</figcaption>
           </figure>

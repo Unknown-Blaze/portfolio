@@ -26,7 +26,7 @@ export interface Image {
   height: number;
 }
 
-export const REVISION = "2026-11";
+export const REVISION = "2026-12";
 
 export const person = {
   name: "Rudra Prasadh Ganesh",
@@ -146,7 +146,7 @@ export interface NowItem {
 }
 
 export const nowIntro =
-  "Full time on robotics: the software of an autonomous robot that works on real construction sites.";
+  "Full time on robotics: the software of an autonomous robot that works on real construction sites, from its sensors to the update that reaches it on site.";
 
 export const now: readonly NowItem[] = [
   {
@@ -154,8 +154,8 @@ export const now: readonly NowItem[] = [
     role: "Robotics Software Engineer",
     since: "Jul 2026",
     summary:
-      "Sole software engineer on an autonomous tile-grouting robot deployed in Singapore and Australia. I own its ROS\u00a02 codebase, from perception to release.",
-    stack: ["ROS\u00a02", "LiDAR", "SLAM", "Behaviour trees", "Gazebo", "Docker", "GitHub Actions"],
+      "Sole software engineer on an autonomous tile-grouting robot deployed in Singapore and Australia. I own its ROS\u00a02 codebase, from LiDAR and vision to the weekly release and the update that reaches the robot on site.",
+    stack: ["ROS\u00a02 Humble", "Nav2", "TensorRT", "C++", "Python", "Jetson", "Docker", "GitHub Actions"],
   },
 ];
 
@@ -198,7 +198,7 @@ export const work: readonly Work[] = [
     id: "myccds",
     name: "MyCCDS",
     context: "Student platform for NTU's College of Computing and Data Science",
-    period: "Nov 2024 – present",
+    period: "Nov 2024 – Jul 2025",
     domains: ["Mobile"],
     summary: "One app for CCDS students' links, guides and calendars, shipped on iOS and Android to 600+ daily users.",
     points: [
@@ -285,12 +285,16 @@ export const work: readonly Work[] = [
     domains: ["Robotics", "Embedded"],
     summary: "The ROS\u00a02 software of an autonomous robot that automates tile grouting on construction sites.",
     points: [
-      "Delivered a complete LiDAR upgrade, from integration to on-site deployment, in one month.",
-      "Autonomy stack: LiDAR and camera perception, SLAM, navigation, motion planning and behaviour trees.",
-      "Behaviour tested in Gazebo; reproducible Docker builds; CI/CD on GitHub Actions.",
+      "Moved the robot to a new LiDAR (Slamtec RPLidar S2E) in one month, from integration to on-site deployment, after soak tests of up to 3.8 days.",
+      "Offline updates for sites without usable Wi-Fi: an encrypted USB drive, filled by CI, updates the robot when it is idle and brings its run logs back.",
+      "Shipped the TensorRT segmentation engine inside the image, so a new container no longer spends 4 to 5 minutes rebuilding it.",
+      "Led the behaviour trees and launch setup for the robot's EMC certification.",
     ],
-    stack: ["ROS\u00a02", "LiDAR", "SLAM", "Gazebo", "Docker", "GitHub Actions"],
-    callouts: [{ value: "1 month", note: "LiDAR upgrade, integration to site" }],
+    stack: ["ROS\u00a02 Humble", "Nav2", "slam_toolbox", "TensorRT", "C++", "Jetson", "Docker", "GitHub Actions"],
+    callouts: [
+      { value: "1 month", note: "LiDAR upgrade, integration to site" },
+      { value: "−5 min", note: "per new container" },
+    ],
     links: [],
     plate: "robot",
   },
@@ -298,7 +302,7 @@ export const work: readonly Work[] = [
     id: "synctube",
     name: "SyncTube",
     context: "Real-time synchronised video streaming and collaboration",
-    period: "Sep 2024 – Dec 2024",
+    period: "Nov 2025 – Dec 2025",
     domains: ["Web"],
     summary: "Watch parties for YouTube: one room, one shared player, playback kept in sync for everyone in real time.",
     points: [
@@ -330,7 +334,7 @@ export const work: readonly Work[] = [
     id: "blazing-chess",
     name: "Blazing Chess",
     context: "Academy website",
-    period: "",
+    period: "Jan 2026",
     domains: ["Web"],
     summary: "The live website of a chess academy, built with Next.js 14 and Tailwind CSS.",
     points: [],
@@ -398,7 +402,7 @@ export const work: readonly Work[] = [
     id: "birdclef",
     name: "BirdCLEF on Kaggle",
     context: "SC4000 course project · Kaggle competition",
-    period: "",
+    period: "Aug 2025 – Sep 2025",
     domains: ["AI & ML"],
     summary: "An entry for BirdCLEF, the Kaggle competition to identify bird species from audio recordings.",
     points: [],
@@ -410,7 +414,7 @@ export const work: readonly Work[] = [
     id: "bloomberg",
     name: "Bloomberg Code Crunch",
     context: "Quantitative trading-signal pipeline",
-    period: "",
+    period: "Aug 2025",
     domains: ["AI & ML"],
     summary:
       "A deep-learning pipeline that predicts trading signals with LSTM, GRU and Transformer models, backtested net of transaction costs.",
@@ -423,7 +427,7 @@ export const work: readonly Work[] = [
     id: "careeraxis",
     name: "CareerAxis automator",
     context: "Personal automation tool · co-built with a fellow student",
-    period: "",
+    period: "May 2026 – Jun 2026",
     domains: ["AI & ML"],
     summary: "An LLM pipeline that collects NTU CareerAxis job listings and drafts tailored applications.",
     points: [],
@@ -451,7 +455,7 @@ export const work: readonly Work[] = [
     id: "mdp-robot-car",
     name: "STM32 robot car",
     context: "SC2079 Multidisciplinary Project · group coursework",
-    period: "",
+    period: "Sep 2024",
     domains: ["Embedded"],
     summary: "Firmware for a robot car: FreeRTOS tasks, PID motor control and IMU feedback.",
     points: [],
@@ -461,17 +465,19 @@ export const work: readonly Work[] = [
   },
   {
     id: "sentiment",
-    name: "Sentiment analysis platform",
-    context: "SC4001 group project",
-    period: "Jan 2024 – Apr 2024",
-    domains: ["AI & ML", "Web"],
-    summary: "A text-analytics platform that classifies sentiment through model-serving APIs and charts the trends.",
+    name: "Full fine-tuning vs LoRA for sentiment",
+    context: "SC4001 Neural Networks group project",
+    period: "Sep 2025 – Nov 2025",
+    domains: ["AI & ML"],
+    summary:
+      "Does a set of small per-domain adapters generalise as well as fully fine-tuning BERT? Trained on IMDB and Yelp, tested on Amazon reviews the models never saw.",
     points: [
-      "Built preprocessing and model-inference endpoints for sentiment classification.",
-      "Built dashboard views for trend analysis.",
+      "Per-domain LoRA adapters on a frozen E5 backbone, combined by a learned fusion gate adapted at test time (TENT).",
+      "0.948 Macro-F1 in-domain and 0.943 cross-domain on Amazon, with under 1% of BERT's trainable parameters.",
+      "Baselines: TF-IDF + FFNN, frozen E5 + linear head and full BERT fine-tuning; hyperparameters tuned with Optuna.",
     ],
-    stack: ["NLP", "Model-serving APIs", "Dashboards"],
-    callouts: [],
+    stack: ["PyTorch", "Hugging Face", "PEFT (LoRA)", "Optuna"],
+    callouts: [{ value: "0.943", note: "cross-domain Macro-F1" }],
     links: [{ label: "Code", href: "https://github.com/Unknown-Blaze/SC4001-Group-Project" }],
   },
   {
@@ -537,7 +543,7 @@ export const work: readonly Work[] = [
     id: "kaboo",
     name: "Kaboo",
     context: "Card game for the web",
-    period: "",
+    period: "May 2025",
     domains: ["Web"],
     summary: "The Kaboo card game in the browser, with lobbies for friends and an AI opponent.",
     points: [],
@@ -549,7 +555,7 @@ export const work: readonly Work[] = [
     id: "inventory-erp",
     name: "Inventory ERP",
     context: "Built for a trading company",
-    period: "",
+    period: "Jun 2026",
     domains: ["Web"],
     summary:
       "Runs a trading company's daily operations: stock in and out, orders, shipments, a printable catalogue, invoices and delivery orders.",
@@ -562,7 +568,7 @@ export const work: readonly Work[] = [
     id: "mango-season-erp",
     name: "Mango-season ERP",
     context: "Inventory and sales for a seasonal fruit business",
-    period: "",
+    period: "Jun 2026",
     domains: ["Web"],
     summary:
       "A local-first inventory and sales app for a seasonal business: works offline, imports Excel and syncs to Supabase.",
@@ -575,7 +581,7 @@ export const work: readonly Work[] = [
     id: "restaurant-site",
     name: "Restaurant website",
     context: "Client work",
-    period: "",
+    period: "Jan 2026",
     domains: ["Web"],
     summary: "A marketing website for a restaurant.",
     points: [],
@@ -619,11 +625,12 @@ export const experience: readonly Role[] = [
     period: "Jul 2026 – present",
     location: "Singapore",
     bullets: [
-      "Sole software engineer: own the ROS\u00a02 codebase of an autonomous tile-grouting robot deployed commercially in Singapore and Australia.",
-      "Delivered a complete LiDAR upgrade, from integration to on-site deployment, in one month.",
-      "Integrate, tune and debug the autonomy stack: LiDAR and camera perception, SLAM, navigation, motion planning and behaviour trees.",
-      "Direct intern engineers and integrate the software with the mechanical and electrical teams.",
-      "Test behaviour in Gazebo, build reproducibly with Docker on development machines and the robot, and release through GitHub Actions.",
+      "Sole software engineer since the tech lead left: own the ROS\u00a02 codebase of an autonomous tile-grouting robot deployed commercially in Singapore and Australia, and gate its weekly releases.",
+      "Moved the robot to a new LiDAR (Slamtec RPLidar S2E) in one month, from integration to on-site deployment, after soak tests of up to 3.8 days.",
+      "Designed offline updates for sites without usable Wi-Fi: an encrypted USB drive, filled by the CI runner, updates the robot when it is idle and brings back its run logs.",
+      "Shipped the TensorRT segmentation engine inside the Docker image, cutting 4 to 5 minutes from every new container, and added a registry for swapping models.",
+      "Led the behaviour trees and launch setup for EMC certification; fixed a callback race in the C++ navigation node.",
+      "Review and merge intern engineers' work on cameras, depth and simulation, and work with the mechanical and electrical teams.",
     ],
   },
   {
@@ -826,7 +833,7 @@ export const hackathons: readonly Medal[] = [
     placing: "NATIONAL TOP 10",
     name: "FunctionGemma",
     event: "Cactus x Google Global Hackathon",
-    date: "Feb 2025",
+    date: "Feb 2026",
     note: "Agentic workflow on Google Gemma with function calling, routing tool calls between an on-device model and the cloud.",
     link: { label: "Code", href: "https://github.com/Unknown-Blaze/functiongemma-hackathon" },
   },
@@ -850,7 +857,7 @@ export const hackathons: readonly Medal[] = [
     placing: "FINALIST",
     name: "Port downtime and freight forecasting",
     event: "PSA Code Sprint",
-    date: "May 2024",
+    date: "Oct 2024",
     note: "TensorFlow time-series forecasting with a Django backend and an operations dashboard.",
     link: { label: "Code", href: "https://github.com/Unknown-Blaze/PSASprint" },
   },

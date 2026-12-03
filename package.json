@@ -6,13 +6,14 @@
   "description": "Rudra Prasadh Ganesh: a hand-made single-page site drawn as an engineering sheet.",
   "scripts": {
     "dev": "vite",
-    "build": "npm run typecheck && vite build",
+    "build": "npm run typecheck && vite build && npm run prerender",
+    "prerender": "vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run typecheck && npm run lint && npm run format:check && vite build",
+    "check": "npm run lint && npm run format:check && npm run build",
     "structured-data": "node scripts/structured-data.mjs"
   },
   "dependencies": {

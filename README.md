@@ -66,7 +66,7 @@ The public PDF must never contain a phone number or a home address.
 ```sh
 npm ci                # Node 22.18 or later
 npm run dev           # http://localhost:5173/portfolio/
-npm run build         # typecheck, then build to dist/
+npm run build         # typecheck, build to dist/, then prerender the page into dist/index.html
 npm run preview       # serve dist/ at http://localhost:4173/portfolio/
 npm run check         # typecheck + lint + format:check + build: what CI runs
 npm run lint          # ESLint (typescript-eslint, react-hooks, jsx-a11y): eslint.config.js
@@ -84,6 +84,10 @@ npm run format:check  # Prettier, 120 columns: .prettierrc.json
 Both scripts need Python Playwright with Chromium.
 
 ## SEO and security
+
+The page is prerendered at build time (`src/entry-server.tsx`, `scripts/prerender.mjs`): `dist/index.html` ships
+the whole sheet as HTML, so ATS parsers, scrapers and readers without JavaScript see every section. The client
+still mounts with `createRoot` and replaces that markup, so nothing has to hydrate.
 
 - `index.html` carries the canonical URL, Open Graph and Twitter card tags, both `theme-color`s,
   the apple-touch-icon and `public/site.webmanifest`.
