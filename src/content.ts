@@ -238,7 +238,7 @@ export const work: readonly Work[] = [
     summary:
       "Predicts MHC-peptide binding affinity, a core problem in vaccine and immunotherapy design, from ESM-2 sequence embeddings and AlphaFold-derived structure.",
     points: [
-      "PCC 0.859 vs 0.847 for the best state-of-the-art baseline retrained on the same split; R² and Spearman up 0.5–2%.",
+      "PCC 0.859 vs 0.847 for the strongest published model, retrained on the same split; R² and Spearman up 0.5–2%.",
       "ESM-2 (650M) fine-tuned with LoRA/PEFT in PyTorch on an NVIDIA A100 80GB.",
       "Dataset from IEDB; 3D structures from a self-built ColabFold extension.",
       "Homology-based 80/10/10 split to prevent sequence-similarity leakage.",
@@ -334,7 +334,9 @@ export const work: readonly Work[] = [
     period: "Jan 2025 – May 2025",
     domains: ["Web"],
     summary: "A live ordering and Stripe payment system for a B2B retailer.",
-    points: ["Built the ordering and payment flows end to end with React, Firebase and Stripe."],
+    points: [
+      "Built the ordering and payment flows with React, Firebase and Stripe, from the order form to live payments.",
+    ],
     stack: ["React", "Firebase", "Stripe"],
     callouts: [],
     links: [{ label: "Live", href: "https://mango-club.vercel.app" }],
@@ -544,7 +546,7 @@ export const work: readonly Work[] = [
     period: "May 2024 – Jul 2025",
     domains: ["Web"],
     summary: "A platform that connects CCDS alumni with students for startup and event collaboration.",
-    points: ["Led development end to end: features, backend and site performance."],
+    points: ["Led the build: features, backend and site performance."],
     stack: ["WordPress", "PHP", "SQL"],
     callouts: [],
     links: [],
@@ -740,7 +742,7 @@ export const experience: readonly Role[] = [
     period: "May 2024 – Jul 2025",
     location: "Singapore",
     bullets: [
-      "Led end-to-end development of a platform connecting alumni and students for startup and event collaboration.",
+      "Led development of a platform connecting alumni and students for startup and event collaboration.",
       "Built and maintained full-stack features in WordPress, PHP and SQL, with custom front-end work.",
       "Optimised backend processes and site performance for reliability and user experience.",
     ],
@@ -755,7 +757,7 @@ export const experience: readonly Role[] = [
     bullets: [
       "Improved performance by 20% with low-latency EtherCAT and FreeRTOS scheduling on an XMC4800 microcontroller.",
       "Integrated CAN bus on the XMC4800 in a master-slave configuration between controller and actuator.",
-      "Enabled higher-frequency telemetry for predictive maintenance and edge analytics.",
+      "Raised telemetry frequency for predictive maintenance and edge analytics.",
       "Contributed to the embedded framework across Arduino, STM32F4 and XMC4800.",
     ],
   },
